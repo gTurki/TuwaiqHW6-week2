@@ -1,3 +1,5 @@
+import java.text.ParseException;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Main {
@@ -8,21 +10,35 @@ public class Main {
         System.out.println("\t\t\t\tSolution 1");
         System.out.println("<=========================================>");
 
-        System.out.print("Please enter the 1st number: ");
-        int firstNumQ1 = input.nextInt();
 
-        System.out.print("Please enter the 2nd number: ");
-        int secondNumQ1 = input.nextInt();
+        try {
+            System.out.print("Please enter the 1st number: ");
+            int firstNumQ1 = input.nextInt();
 
-        System.out.println(firstNumQ1 + " + " + secondNumQ1 + " = " + (firstNumQ1 + secondNumQ1));
-        System.out.println(firstNumQ1 + " - " + secondNumQ1 + " = " + (firstNumQ1 - secondNumQ1));
-        System.out.println(firstNumQ1 + " x " + secondNumQ1 + " = " + (firstNumQ1 * secondNumQ1));
-        System.out.println(firstNumQ1 + " / " + secondNumQ1 + " = " + (firstNumQ1 / secondNumQ1));
-        System.out.println(firstNumQ1 + " mod " + secondNumQ1 + " = " + (firstNumQ1 % secondNumQ1));
+            System.out.print("Please enter the 2nd number: ");
+            int secondNumQ1 = input.nextInt();
+
+            System.out.println(firstNumQ1 + " + " + secondNumQ1 + " = " + (firstNumQ1 + secondNumQ1));
+            System.out.println(firstNumQ1 + " - " + secondNumQ1 + " = " + (firstNumQ1 - secondNumQ1));
+            System.out.println(firstNumQ1 + " x " + secondNumQ1 + " = " + (firstNumQ1 * secondNumQ1));
+            System.out.println(firstNumQ1 + " / " + secondNumQ1 + " = " + (firstNumQ1 / secondNumQ1));
+            System.out.println(firstNumQ1 + " mod " + secondNumQ1 + " = " + (firstNumQ1 % secondNumQ1));
+
+        } catch (InputMismatchException e) {
+            System.out.println("Only integers allowed as inputs here");
+            input.nextLine(); // to remove the invalid token in the buffer
+
+        } catch (Exception e) {
+            System.out.println("Backend Error - Please handle it properly" +
+                               "\nOriginal Exception message: " + e.getMessage());
+        } finally {
+            System.out.println("Closed section, try-catch ended here.");
+        }
+
     }
 
     //Solution for Q2
-    public static void solution2(Scanner input) {
+    public static void solution2(Scanner input) throws Exception {
         System.out.println("\n<=========================================>");
         System.out.println("\t\t\t\tSolution 2");
         System.out.println("<=========================================>");
@@ -41,12 +57,26 @@ public class Main {
         System.out.println("\t\t\t\tSolution 3");
         System.out.println("<=========================================>");
 
-        System.out.print("Enter the area of the circle: ");
-        float radius = input.nextFloat();
-        float radiusSquared = radius * radius;
+        try {
+            System.out.print("Enter the area of the circle: ");
+            float radius = input.nextFloat();
+            float radiusSquared = radius * radius;
 
-        System.out.println("Area is = " + (2 * 3.14 * radius) );
-        System.out.println("Parameter is = " + (3.14 * radiusSquared) );
+            System.out.println("Area is = " + (2 * 3.14 * radius));
+            System.out.println("Parameter is = " + (3.14 * radiusSquared));
+
+        } catch (InputMismatchException e) {
+            System.out.println("Only Integers allowed here");
+            input.nextLine(); // to remove the invalid token in the buffer
+
+        } catch (Exception e) {
+            System.out.println("Backend Error - Please handle it properly" +
+                    "\nOriginal Exception message: " + e.getMessage());
+            input.nextLine();
+
+        } finally {
+            System.out.println("Closed section, try-catch ended here.");
+        }
     }
 
     // Solution for Q4
@@ -55,28 +85,49 @@ public class Main {
         System.out.println("\t\t\t\tSolution 4");
         System.out.println("<=========================================>");
 
-        System.out.print("Enter the count of numbers: ");
-        int numbersCountQ4 = input.nextInt();
+        try {
+            System.out.print("Enter the count of numbers: ");
+            int numbersCountQ4 = input.nextInt();
 
-        int counterForAverageQ4 = 0;
-        float sumOfNumbersQ4 = 0;
-        float averageQ4 = 0;
+            int counterForAverageQ4 = 0;
+            float sumOfNumbersQ4 = 0;
+            float averageQ4 = 0;
 
-        for (int i = 0; i < numbersCountQ4; i++) {
-            System.out.print("Enter an integer: ");
-            int inputInteger = input.nextInt();
+            if (numbersCountQ4 <= 0) {
+                throw new IllegalArgumentException("Must be more than 0");
+            }
+            for (int i = 0; i < numbersCountQ4; i++) {
+                System.out.print("Enter an integer: ");
+                int inputInteger = input.nextInt();
 
-            sumOfNumbersQ4 += inputInteger;
-            counterForAverageQ4++;
+                sumOfNumbersQ4 += inputInteger;
+                counterForAverageQ4++;
+            }
+
+            averageQ4 = sumOfNumbersQ4 / counterForAverageQ4;
+
+            System.out.println("The average is: " + averageQ4);
+
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+            input.nextLine();
+
+        } catch (InputMismatchException e) {
+            System.out.println("Only integers allowed as inputs here");
+            input.nextLine();
+
+        } catch (Exception e) {
+            System.out.println("Backend Error - Please handle it properly" +
+                    "\nOriginal Exception message: " + e.getMessage());
+            input.nextLine();
+
+        } finally {
+            System.out.println("Closed section, try-catch ended here.");
         }
-
-        averageQ4 = sumOfNumbersQ4 / counterForAverageQ4;
-
-        System.out.println("The average is: " + averageQ4);
     }
 
     // Solution for Q5
-    public static void solution5(Scanner input) {
+    public static void solution5(Scanner input) throws Exception{
         System.out.println("\n<=========================================>");
         System.out.println("\t\t\t\tSolution 5");
         System.out.println("<=========================================>");
@@ -105,23 +156,36 @@ public class Main {
         System.out.println("\t\t\t\tSolution 6");
         System.out.println("<=========================================>");
 
-        System.out.print("Input a word: ");
-        String userInputQ6 = input.nextLine(); // to catch the \n in the input buffer
-        userInputQ6 = input.nextLine();
+        try {
+            System.out.print("Input a word: ");
+            String userInputQ6 = input.nextLine();
 
-        for (int i = userInputQ6.length() - 1; i >= 0 ; i--) {
-            System.out.print(userInputQ6.charAt(i));
+            for (int i = userInputQ6.length() - 1; i >= 0; i--) {
+                System.out.print(userInputQ6.charAt(i));
+            }
+            System.out.println();
+
+        } catch (Exception e) {
+            System.out.println("Backend Error - Please handle it properly" +
+                    "\nOriginal Exception message: " + e.getMessage());
+
+        } finally {
+            System.out.println("Closed section, try-catch ended here.");
         }
     }
 
     // Solution for Q7
-    public static void solution7(Scanner input) {
+    public static void solution7(Scanner input) throws Exception{
         System.out.println("\n<=========================================>");
         System.out.println("\t\t\t\tSolution 7");
         System.out.println("<=========================================>");
 
         System.out.print("Enter a number: ");
         int userInputQ7 = input.nextInt();
+
+        if (userInputQ7 == 0) {
+            throw new Exception("Zero is not even nor odd");
+        }
 
         if (userInputQ7 % 2 == 0) {
             System.out.println("The number is Even.");
@@ -137,12 +201,26 @@ public class Main {
         System.out.println("\t\t\t\tSolution 8");
         System.out.println("<=========================================>");
 
-        System.out.print("Enter temperature in Centigrade: ");
-        double centigradeInputQ8 = input.nextDouble();
+        try {
+            System.out.print("Enter temperature in Centigrade: ");
+            double centigradeInputQ8 = input.nextDouble();
 
-        double toFahrenheit = (centigradeInputQ8 * 1.8) + 32;
+            double toFahrenheit = (centigradeInputQ8 * 1.8) + 32;
 
-        System.out.println("Temperature in Fahrenheit is: " + toFahrenheit);
+            System.out.println("Temperature in Fahrenheit is: " + toFahrenheit);
+
+        } catch (InputMismatchException e) {
+            System.out.println("Only numbers allowed as inputs here");
+            input.nextLine();
+
+        } catch (Exception e) {
+            System.out.println("Backend Error - Please handle it properly" +
+                    "\nOriginal Exception message: " + e.getMessage());
+            input.nextLine();
+
+        } finally {
+            System.out.println("Closed section, try-catch ended here.");
+        }
     }
 
     // Solution for Q9
@@ -151,20 +229,32 @@ public class Main {
         System.out.println("\t\t\t\tSolution 9");
         System.out.println("<=========================================>");
 
-        System.out.print("Input a string: ");
-        String stringInputQ9 = input.nextLine(); // to catch the \n in the input buffer
-        stringInputQ9 = input.nextLine();
+        try {
+            System.out.print("Input a string: ");
+            String stringInputQ9 = input.nextLine();
 
-        System.out.print("Input a number: ");
-        int userIndexAtQ9 = input.nextInt();
-
-        while (userIndexAtQ9 >= stringInputQ9.length() || userIndexAtQ9 < 0) {
-            System.out.println("You cant enter an index greater than the string length or less than zero!");
             System.out.print("Input a number: ");
-            userIndexAtQ9 = input.nextInt();
-        }
+            int userIndexAtQ9 = input.nextInt();
 
-        System.out.println(stringInputQ9.charAt(userIndexAtQ9));
+            while (userIndexAtQ9 >= stringInputQ9.length() || userIndexAtQ9 < 0) {
+                System.out.println("You cant enter an index greater than the string length or less than zero!");
+                System.out.print("Input a number: ");
+                userIndexAtQ9 = input.nextInt();
+            }
+            System.out.println(stringInputQ9.charAt(userIndexAtQ9));
+
+        } catch (InputMismatchException e) {
+            System.out.println("Only integers allowed as inputs here");
+            input.nextLine();
+
+        } catch (Exception e) {
+            System.out.println("Backend Error - Please handle it properly" +
+                    "\nOriginal Exception message: " + e.getMessage());
+            input.nextLine();
+
+        } finally {
+            System.out.println("Closed section, try-catch ended here.");
+        }
     }
 
     // Solution for Q10
@@ -173,20 +263,33 @@ public class Main {
         System.out.println("\t\t\t\tSolution 10");
         System.out.println("<=========================================>");
 
-        System.out.print("Enter the width of the rectangle: ");
-        float widthQ10 = input.nextFloat();
+        try {
+            System.out.print("Enter the width of the rectangle: ");
+            float widthQ10 = input.nextFloat();
 
-        System.out.print("Enter the length of the rectangle: ");
-        float heightQ10 = input.nextFloat();
+            System.out.print("Enter the length of the rectangle: ");
+            float heightQ10 = input.nextFloat();
 
 
-        System.out.println("Area is " + heightQ10 + " * " + widthQ10 + " = " + (heightQ10 * widthQ10) );
-        System.out.println("Parameter is 2 * (" + heightQ10 + " + " + widthQ10 + ") = " + (2 * (widthQ10 + heightQ10) ) );
+            System.out.println("Area is " + heightQ10 + " * " + widthQ10 + " = " + (heightQ10 * widthQ10));
+            System.out.println("Parameter is 2 * (" + heightQ10 + " + " + widthQ10 + ") = " + (2 * (widthQ10 + heightQ10)));
 
+        } catch (InputMismatchException e) {
+            System.out.println("Only integers allowed as inputs here");
+            input.nextLine();
+
+        } catch (Exception e) {
+            System.out.println("Backend Error - Please handle it properly" +
+                    "\nOriginal Exception message: " + e.getMessage());
+            input.nextLine();
+
+        } finally {
+            System.out.println("Closed section, try-catch ended here.");
+        }
     }
 
     // Solution for Q11
-    public static void solution11(Scanner input) {
+    public static void solution11(Scanner input) throws Exception{
         System.out.println("\n<=========================================>");
         System.out.println("\t\t\t\tSolution 11");
         System.out.println("<=========================================>");
@@ -217,22 +320,36 @@ public class Main {
         System.out.println("\t\t\t\tSolution 12");
         System.out.println("<=========================================>");
 
-        System.out.print("Input seconds: ");
-        int secondsInputQ12 = input.nextInt();
+        try {
+            System.out.print("Input seconds: ");
+            int secondsInputQ12 = input.nextInt();
 
-        int hours = secondsInputQ12 / 3600;
-        secondsInputQ12 %= 3600;
+            int hours = secondsInputQ12 / 3600;
+            secondsInputQ12 %= 3600;
 
-        int minutes = secondsInputQ12 / 60;
-        secondsInputQ12 %= 60;
+            int minutes = secondsInputQ12 / 60;
+            secondsInputQ12 %= 60;
 
-        int seconds = secondsInputQ12;
+            int seconds = secondsInputQ12;
 
-        System.out.println(hours + ":" + minutes + ":" + seconds);
+            System.out.println(hours + ":" + minutes + ":" + seconds);
+
+        } catch (InputMismatchException e) {
+            System.out.println("Only integers allowed as inputs here");
+            input.nextLine();
+
+        } catch (Exception e) {
+            System.out.println("Backend Error - Please handle it properly" +
+                    "\nOriginal Exception message: " + e.getMessage());
+            input.nextLine();
+
+        } finally {
+            System.out.println("Closed section, try-catch ended here.");
+        }
     }
 
     // Solution for Q13
-    public static void solution13(Scanner input) {
+    public static void solution13(Scanner input) throws Exception {
         System.out.println("\n<=========================================>");
         System.out.println("\t\t\t\tSolution 13");
         System.out.println("<=========================================>");
@@ -262,15 +379,29 @@ public class Main {
         System.out.println("\t\t\t\tSolution 14");
         System.out.println("<=========================================>");
 
-        System.out.print("Enter a number: ");
-        int integerToCheckQ14 = input.nextInt();
+        try {
+            System.out.print("Enter a number: ");
+            int integerToCheckQ14 = input.nextInt();
 
-        if (integerToCheckQ14 > 0) {
-            System.out.println("Number is positive");
-        } else if (integerToCheckQ14 < 0) {
-            System.out.println("Number is negative");
-        } else {
-            System.out.println("Number is zero");
+            if (integerToCheckQ14 > 0) {
+                System.out.println("Number is positive");
+            } else if (integerToCheckQ14 < 0) {
+                System.out.println("Number is negative");
+            } else {
+                System.out.println("Number is zero");
+            }
+
+        } catch (InputMismatchException e) {
+            System.out.println("Only integers allowed as inputs here");
+            input.nextLine();
+
+        } catch (Exception e) {
+            System.out.println("Backend Error - Please handle it properly" +
+                    "\nOriginal Exception message: " + e.getMessage());
+            input.nextLine();
+
+        } finally{
+            System.out.println("Closed section, try-catch ended here.");
         }
     }
 
@@ -286,24 +417,36 @@ public class Main {
 
         boolean isEnough = false;
 
-        while (!isEnough) {
-            System.out.print("Enter a number (Type -1 to stop): ");
-            int userInputQ15 = input.nextInt();
+        try {
+            while (!isEnough) {
+                System.out.print("Enter a number (Type -1 to stop): ");
+                int userInputQ15 = input.nextInt();
 
-            if (userInputQ15 == -1) {
-                isEnough = true;
-                break;
-            }
+                if (userInputQ15 == -1) {
+                    isEnough = true;
+                    break;
+                }
 
-            if (userInputQ15 > 0) {
-                positiveCounter++;
-            }
-            else if (userInputQ15 < 0) {
-                negativeCounter--;
-            } else {
-                zerosCounter++;
-            }
+                if (userInputQ15 > 0) {
+                    positiveCounter++;
+                } else if (userInputQ15 < 0) {
+                    negativeCounter--;
+                } else {
+                    zerosCounter++;
+                }
 
+            }
+        } catch (InputMismatchException e) {
+            System.out.println("Only integers allowed as inputs here");
+            input.nextLine();
+
+        } catch (Exception e) {
+            System.out.println("Backend Error - Please handle it properly" +
+                    "\nOriginal Exception message: " + e.getMessage());
+            input.nextLine();
+
+        } finally {
+            System.out.println("Closed section, try-catch ended here.");
         }
 
         System.out.println(positiveCounter + " Positives");
@@ -317,17 +460,31 @@ public class Main {
         System.out.println("\t\t\t\tSolution 16");
         System.out.println("<=========================================>");
 
-        System.out.print("Enter an integer to reverse: ");
-        int userInputQ16 = input.nextInt();
-        String holder = "" + userInputQ16 + "";
+        try {
+            System.out.print("Enter an integer to reverse: ");
+            int userInputQ16 = input.nextInt();
+            String holder = "" + userInputQ16 + "";
 
-        for (int i = holder.length() - 1; i >= 0; i-- ) {
-            System.out.print(holder.charAt(i));
+            for (int i = holder.length() - 1; i >= 0; i--) {
+                System.out.print(holder.charAt(i));
+            }
+        } catch (InputMismatchException e) {
+            System.out.println("Only integers allowed as inputs here");
+            input.nextLine();
+
+        } catch (Exception e) {
+            System.out.println("Backend Error - Please handle it properly" +
+                    "\nOriginal Exception message: " + e.getMessage());
+            input.nextLine();
+
+        } finally {
+            System.out.println();
+            System.out.println("Closed section, try-catch ended here.");
         }
     }
 
     // Solution for Q17
-    public static void solution17(Scanner input) {
+    public static void solution17(Scanner input) throws Exception{
         System.out.println("\n<=========================================>");
         System.out.println("\t\t\t\tSolution 17");
         System.out.println("<=========================================>");
@@ -338,8 +495,7 @@ public class Main {
         int smallest = 2147483647;
 
         System.out.print("Enter a number (Type stop to stop): ");
-        String userInputQ15 = input.nextLine(); // to catch the \n in the input buffer
-        userInputQ15 = input.nextLine();
+        String userInputQ15 = input.nextLine();
 
 
         while (!isEnoughQ17) {
@@ -364,7 +520,7 @@ public class Main {
     }
 
     // Solution for Q18
-    public static void solution18(Scanner input) {
+    public static void solution18(Scanner input) throws Exception{
         System.out.println("\n<=========================================>");
         System.out.println("\t\t\t\tSolution 18");
         System.out.println("<=========================================>");
@@ -388,24 +544,59 @@ public class Main {
 
     }
 
-
-    public static void main(String[] args) {
-
-        Scanner input = new Scanner(System.in);
-
+    // Start the program
+    public static void startProgram(Scanner input) {
         solution1(input);
 
-        solution2(input);
+        try {
+            solution2(input);
+        } catch (InputMismatchException e) {
+            System.out.println("Only integers allowed as inputs here");
+            input.nextLine();
+
+        }catch (Exception e) {
+            System.out.println("Backend Error - Please handle it properly" +
+                    "\nOriginal Exception message: " + e.getMessage());
+            input.nextLine();
+
+        } finally {
+            System.out.println("Closed section, try-catch ended here.");
+        }
 
         solution3(input);
 
         solution4(input);
 
-        solution5(input);
+        try {
+            solution5(input);
+        } catch (InputMismatchException e) {
+            System.out.println("Only integers allowed as inputs here");
+            input.nextLine();
+
+        } catch (Exception e) {
+            System.out.println("Backend Error - Please handle it properly" +
+                    "\nOriginal Exception message: " + e.getMessage());
+            input.nextLine();
+
+        } finally {
+            System.out.println("Closed section, try-catch ended here.");
+        }
 
         solution6(input);
 
-        solution7(input);
+        try {
+            solution7(input);
+        } catch (InputMismatchException e) {
+            System.out.println("Only integers allowed as inputs here");
+            input.nextLine();
+
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+            input.nextLine();
+
+        } finally {
+            System.out.println("Closed section, try-catch ended here.");
+        }
 
         solution8(input);
 
@@ -413,11 +604,37 @@ public class Main {
 
         solution10(input);
 
-        solution11(input);
+        try {
+            solution11(input);
+        } catch (InputMismatchException e) {
+            System.out.println("Only integers allowed as inputs here");
+            input.nextLine();
+
+        } catch (Exception e) {
+            System.out.println("Backend Error - Please handle it properly" +
+                    "\nOriginal Exception message: " + e.getMessage());
+            input.nextLine();
+
+        } finally {
+            System.out.println("Closed section, try-catch ended here.");
+        }
 
         solution12(input);
 
-        solution13(input);
+        try {
+            solution13(input);
+        } catch (InputMismatchException e) {
+            System.out.println("Only integers allowed as inputs here");
+            input.nextLine();
+
+        } catch (Exception e) {
+            System.out.println("Backend Error - Please handle it properly" +
+                    "\nOriginal Exception message: " + e.getMessage());
+            input.nextLine();
+
+        } finally {
+            System.out.println("Closed section, try-catch ended here.");
+        }
 
         solution14(input);
 
@@ -425,10 +642,39 @@ public class Main {
 
         solution16(input);
 
-        solution17(input);
+        try {
+            solution17(input);
+        } catch (NumberFormatException e) {
+            System.out.println("Cant parse non numbers inputs");
 
-        solution18(input);
+        } catch (InputMismatchException e) {
+            System.out.println("Only integers allowed as inputs here");
 
+        } catch (Exception e) {
+            System.out.println("Backend Error - Please handle it properly" +
+                    "\nOriginal Exception message: " + e.getMessage());
+
+        } finally {
+            System.out.println("Closed section, try-catch ended here.");
+        }
+
+        try {
+            solution18(input);
+
+        } catch (Exception e) {
+            System.out.println("Backend Error - Please handle it properly" +
+                    "\nOriginal Exception message: " + e.getMessage());
+            input.nextLine();
+        } finally {
+            System.out.println("Closed section, try-catch ended here.");
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+
+        startProgram(input);  // just to make the main looks clean
 
     }
 }
