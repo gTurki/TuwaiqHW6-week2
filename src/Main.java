@@ -1,12 +1,9 @@
 import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args) {
 
-        Scanner input = new Scanner(System.in);
-
-        // Solution for Q1
-
+    // Solution for Q1
+    public static void solution1(Scanner input) {
         System.out.println("\n<=========================================>");
         System.out.println("\t\t\t\tSolution 1");
         System.out.println("<=========================================>");
@@ -22,10 +19,10 @@ public class Main {
         System.out.println(firstNumQ1 + " x " + secondNumQ1 + " = " + (firstNumQ1 * secondNumQ1));
         System.out.println(firstNumQ1 + " / " + secondNumQ1 + " = " + (firstNumQ1 / secondNumQ1));
         System.out.println(firstNumQ1 + " mod " + secondNumQ1 + " = " + (firstNumQ1 % secondNumQ1));
+    }
 
-
-        //Solution for Q2
-
+    //Solution for Q2
+    public static void solution2(Scanner input) {
         System.out.println("\n<=========================================>");
         System.out.println("\t\t\t\tSolution 2");
         System.out.println("<=========================================>");
@@ -36,9 +33,10 @@ public class Main {
         for (int i = 1; i <= 10; i++) {
             System.out.println(numForQ2 + " x " + i + " = " + (numForQ2 * i));
         }
+    }
 
-        // Solution for Q3
-
+    // Solution for Q3
+    public static void solution3(Scanner input) {
         System.out.println("\n<=========================================>");
         System.out.println("\t\t\t\tSolution 3");
         System.out.println("<=========================================>");
@@ -49,9 +47,10 @@ public class Main {
 
         System.out.println("Area is = " + (2 * 3.14 * radius) );
         System.out.println("Parameter is = " + (3.14 * radiusSquared) );
+    }
 
-        // Solution for Q4
-
+    // Solution for Q4
+    public static void solution4(Scanner input) {
         System.out.println("\n<=========================================>");
         System.out.println("\t\t\t\tSolution 4");
         System.out.println("<=========================================>");
@@ -74,9 +73,10 @@ public class Main {
         averageQ4 = sumOfNumbersQ4 / counterForAverageQ4;
 
         System.out.println("The average is: " + averageQ4);
+    }
 
-        // Solution for Q5
-
+    // Solution for Q5
+    public static void solution5(Scanner input) {
         System.out.println("\n<=========================================>");
         System.out.println("\t\t\t\tSolution 5");
         System.out.println("<=========================================>");
@@ -97,9 +97,10 @@ public class Main {
         }
 
         System.out.print("The result is: " + sumIsEqualTo3rd);
+    }
 
-        // Solution for Q6
-
+    // Solution for Q6
+    public static void solution6(Scanner input) {
         System.out.println("\n<=========================================>");
         System.out.println("\t\t\t\tSolution 6");
         System.out.println("<=========================================>");
@@ -111,9 +112,10 @@ public class Main {
         for (int i = userInputQ6.length() - 1; i >= 0 ; i--) {
             System.out.print(userInputQ6.charAt(i));
         }
+    }
 
-        // Solution for Q7
-
+    // Solution for Q7
+    public static void solution7(Scanner input) {
         System.out.println("\n<=========================================>");
         System.out.println("\t\t\t\tSolution 7");
         System.out.println("<=========================================>");
@@ -127,8 +129,10 @@ public class Main {
             System.out.println("The number is Odd.");
         }
 
-        // Solution for Q8
+    }
 
+    // Solution for Q8
+    public static void solution8(Scanner input) {
         System.out.println("\n<=========================================>");
         System.out.println("\t\t\t\tSolution 8");
         System.out.println("<=========================================>");
@@ -139,9 +143,10 @@ public class Main {
         double toFahrenheit = (centigradeInputQ8 * 1.8) + 32;
 
         System.out.println("Temperature in Fahrenheit is: " + toFahrenheit);
+    }
 
-        // Solution for Q9
-
+    // Solution for Q9
+    public static void solution9(Scanner input) {
         System.out.println("\n<=========================================>");
         System.out.println("\t\t\t\tSolution 9");
         System.out.println("<=========================================>");
@@ -160,9 +165,10 @@ public class Main {
         }
 
         System.out.println(stringInputQ9.charAt(userIndexAtQ9));
+    }
 
-        // Solution for Q10
-
+    // Solution for Q10
+    public static void solution10(Scanner input) {
         System.out.println("\n<=========================================>");
         System.out.println("\t\t\t\tSolution 10");
         System.out.println("<=========================================>");
@@ -177,8 +183,10 @@ public class Main {
         System.out.println("Area is " + heightQ10 + " * " + widthQ10 + " = " + (heightQ10 * widthQ10) );
         System.out.println("Parameter is 2 * (" + heightQ10 + " + " + widthQ10 + ") = " + (2 * (widthQ10 + heightQ10) ) );
 
-        // Solution for Q11
+    }
 
+    // Solution for Q11
+    public static void solution11(Scanner input) {
         System.out.println("\n<=========================================>");
         System.out.println("\t\t\t\tSolution 11");
         System.out.println("<=========================================>");
@@ -201,9 +209,10 @@ public class Main {
             System.out.println(firstIntQ11 + " < " + secondIntQ11);
         if (firstIntQ11 <= secondIntQ11)
             System.out.println(firstIntQ11 + " <= " + secondIntQ11);
+    }
 
-        // Solution for Q12
-
+    // Solution for Q12
+    public static void solution12(Scanner input) {
         System.out.println("\n<=========================================>");
         System.out.println("\t\t\t\tSolution 12");
         System.out.println("<=========================================>");
@@ -220,9 +229,10 @@ public class Main {
         int seconds = secondsInputQ12;
 
         System.out.println(hours + ":" + minutes + ":" + seconds);
+    }
 
-        // Solution for Q13
-
+    // Solution for Q13
+    public static void solution13(Scanner input) {
         System.out.println("\n<=========================================>");
         System.out.println("\t\t\t\tSolution 13");
         System.out.println("<=========================================>");
@@ -244,9 +254,10 @@ public class Main {
         } else {
             System.out.println("Numbers are not equal!");
         }
+    }
 
-        // Solution for Q14
-
+    // Solution for Q14
+    public static void solution14(Scanner input) {
         System.out.println("\n<=========================================>");
         System.out.println("\t\t\t\tSolution 14");
         System.out.println("<=========================================>");
@@ -261,9 +272,10 @@ public class Main {
         } else {
             System.out.println("Number is zero");
         }
+    }
 
-        // Solution for Q15
-
+    // Solution for Q15
+    public static void solution15(Scanner input) {
         System.out.println("\n<=========================================>");
         System.out.println("\t\t\t\tSolution 15");
         System.out.println("<=========================================>");
@@ -279,8 +291,8 @@ public class Main {
             int userInputQ15 = input.nextInt();
 
             if (userInputQ15 == -1) {
-                  isEnough = true;
-                  break;
+                isEnough = true;
+                break;
             }
 
             if (userInputQ15 > 0) {
@@ -297,9 +309,10 @@ public class Main {
         System.out.println(positiveCounter + " Positives");
         System.out.println(zerosCounter + " Zeros");
         System.out.println(-1 * negativeCounter + " Negatives");
+    }
 
-        // Solution for Q16
-
+    // Solution for Q16
+    public static void solution16(Scanner input) {
         System.out.println("\n<=========================================>");
         System.out.println("\t\t\t\tSolution 16");
         System.out.println("<=========================================>");
@@ -311,9 +324,10 @@ public class Main {
         for (int i = holder.length() - 1; i >= 0; i-- ) {
             System.out.print(holder.charAt(i));
         }
+    }
 
-        // Solution for Q17
-
+    // Solution for Q17
+    public static void solution17(Scanner input) {
         System.out.println("\n<=========================================>");
         System.out.println("\t\t\t\tSolution 17");
         System.out.println("<=========================================>");
@@ -347,9 +361,10 @@ public class Main {
         }
         System.out.println("The largest number is: " + largest);
         System.out.println("The smallest number is: " + smallest);
+    }
 
-        // Solution for Q18
-
+    // Solution for Q18
+    public static void solution18(Scanner input) {
         System.out.println("\n<=========================================>");
         System.out.println("\t\t\t\tSolution 18");
         System.out.println("<=========================================>");
@@ -370,6 +385,50 @@ public class Main {
         }
 
         System.out.println("Number of " + userInput2Q18 + "'s: " + letterCounter);
+
+    }
+
+
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+
+        solution1(input);
+
+        solution2(input);
+
+        solution3(input);
+
+        solution4(input);
+
+        solution5(input);
+
+        solution6(input);
+
+        solution7(input);
+
+        solution8(input);
+
+        solution9(input);
+
+        solution10(input);
+
+        solution11(input);
+
+        solution12(input);
+
+        solution13(input);
+
+        solution14(input);
+
+        solution15(input);
+
+        solution16(input);
+
+        solution17(input);
+
+        solution18(input);
+
 
     }
 }
